@@ -1,1 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gianni AI Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          animation: {
+            'blob-slow': 'blob 14s infinite alternate',
+            'blob-medium': 'blob 10s infinite alternate-reverse',
+            'gradient-x': 'gradientX 8s ease infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(35px, -45px) scale(1.12)' },
+              '66%': { transform: 'translate(-25px, 25px) scale(0.92)' },
+              '100%': { transform: 'translate(15px, -15px) scale(1.05)' },
+            },
+            gradientX: {
+              '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070812;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
 
+    /* Subtle cyber grid background */
+    .bg-grid {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Glass card & interactive spotlight */
+    .project-card {
+      position: relative;
+      background: rgba(17, 20, 38, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(232, 121, 249, 0.75),
+        rgba(34, 211, 238, 0.55),
+        transparent 65%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 24px 55px -12px rgba(139, 92, 246, 0.3), 0 0 25px rgba(34, 211, 238, 0.15);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070812;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #ec4899, #8b5cf6, #06b6d4);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-grid selection:bg-fuchsia-500 selection:text-white relative">
+
+  <!-- Animated Colorful Mesh Blobs -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="absolute -top-32 -left-24 w-[28rem] h-[28rem] rounded-full bg-fuchsia-600/30 blur-[120px] animate-blob-slow"></div>
+    <div class="absolute top-1/4 -right-28 w-[32rem] h-[32rem] rounded-full bg-cyan-500/25 blur-[130px] animate-blob-medium"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[30rem] h-[30rem] rounded-full bg-violet-600/30 blur-[130px] animate-blob-slow"></div>
+    <div class="absolute top-2/3 left-10 w-[20rem] h-[20rem] rounded-full bg-amber-500/15 blur-[110px] animate-blob-medium"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#070812]/70 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-fuchsia-500 via-violet-500 to-cyan-400 p-[2px] shadow-lg shadow-fuchsia-500/25 group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-[#0b0d1e] rounded-[10px] flex items-center justify-center font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-cyan-300 text-lg">
+            G
+          </div>
+        </div>
+        <span class="font-display font-bold text-lg tracking-tight text-white">
+          Gianni <span class="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 via-violet-400 to-cyan-400">AI</span> Portfolio
+        </span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#contact" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all">
+          Get in Touch
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="pt-16 pb-10 sm:pt-24 sm:pb-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 text-xs sm:text-sm font-medium text-cyan-300 mb-6 shadow-inner">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+      </span>
+      Available for Creative AI & Web Projects
+    </div>
+
+    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6">
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 via-violet-400 via-cyan-300 to-amber-300 animate-gradient-x">
+        Gianni AI Portfolio
+      </span>
+    </h1>
+
+    <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300/90 leading-relaxed mb-10">
+      Exploring the intersection of generative artificial intelligence, interactive web experiences, and vibrant digital design. Browse featured builds and launch live demos below.
+    </p>
+
+    <!-- Category Filter Pills -->
+    <div id="filter-bar" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+      <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-gradient-to-r from-fuchsia-500 via-violet-600 to-cyan-500 text-white shadow-lg shadow-violet-500/30">
+        All Projects
+      </button>
+      <button data-filter="ai" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">
+        AI & Creative
+      </button>
+      <button data-filter="web" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">
+        Web Apps
+      </button>
+      <button data-filter="design" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-200 bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">
+        UI / Design Systems
+      </button>
+    </div>
+  </section>
+
+  <!-- Centered Project Cards Grid -->
+  <main id="projects" class="px-4 sm:px-6 lg:px-8 pb-24 max-w-7xl mx-auto">
+    <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8 justify-items-center">
+      <!-- Cards injected dynamically via JS for easy customization -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="border-t border-white/10 bg-[#05060e]/80 backdrop-blur-lg py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-400"></span>
+        <span class="font-display font-semibold text-white">Gianni AI Portfolio</span>
+        <span>© 2026</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors">GitHub</a>
+        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="hover:text-fuchsia-400 transition-colors">X / Twitter</a>
+        <a href="mailto:hello@gianni-ai.example.com" class="hover:text-amber-300 transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Portfolio Data & Interactive Logic -->
+  <script>
+    // Easily customize your projects, images, descriptions, and site links right here!
+    const projects = [
+      {
+        title: "NeuroCanvas Studio",
+        category: "ai",
+        categoryLabel: "AI & Creative",
+        badgeColor: "from-fuchsia-500 to-pink-500",
+        description: "Real-time generative art and style-transfer playground powered by multimodal diffusion models and WebGL shaders.",
+        image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80",
+        tags: ["Generative AI", "WebGL", "React"],
+        link: "https://example.com/neurocanvas"
+      },
+      {
+        title: "SynthWave Voice Agent",
+        category: "ai",
+        categoryLabel: "AI & Creative",
+        badgeColor: "from-cyan-400 to-blue-500",
+        description: "Ultra-low-latency conversational AI assistant with expressive vocal synthesis and live audio waveform visualization.",
+        image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80",
+        tags: ["Speech AI", "WebAudio", "TypeScript"],
+        link: "https://example.com/synthwave-voice"
+      },
+      {
+        title: "PrismFlow Analytics",
+        category: "web",
+        categoryLabel: "Web Apps",
+        badgeColor: "from-violet-500 to-indigo-500",
+        description: "Interactive SaaS intelligence dashboard turning complex telemetry streams into vibrant, actionable visual stories.",
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+        tags: ["Next.js", "D3.js", "Tailwind"],
+        link: "https://example.com/prismflow"
+      },
+      {
+        title: "ChromaUI Design Kit",
+        category: "design",
+        categoryLabel: "UI / Design Systems",
+        badgeColor: "from-amber-400 to-orange-500",
+        description: "A neon-glassmorphism component library featuring 60+ accessible primitives, dynamic themes, and physics-based motion.",
+        image: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?auto=format&fit=crop&w=900&q=80",
+        tags: ["Design System", "Figma", "CSS"],
+        link: "https://example.com/chromaui"
+      },
+      {
+        title: "HyperCode Copilot",
+        category: "web",
+        categoryLabel: "Web Apps",
+        badgeColor: "from-emerald-400 to-teal-500",
+        description: "Browser-based collaborative IDE with instant live preview, AI refactoring suggestions, and one-click cloud deployment.",
+        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+        tags: ["Monaco", "AI Agents", "Node.js"],
+        link: "https://example.com/hypercode"
+      },
+      {
+        title: "Aurora Spatial Gallery",
+        category: "design",
+        categoryLabel: "UI / Design Systems",
+        badgeColor: "from-rose-500 to-violet-600",
+        description: "Immersive 3D exhibition space showcasing digital sculptures and curated AI photography with spatial soundscapes.",
+        image: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=900&q=80",
+        tags: ["Three.js", "3D UI", "Shaders"],
+        link: "https://example.com/aurora-gallery"
+      }
+    ];
+
+    const grid = document.getElementById("cards-grid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderCards(filter = "all") {
+      const filtered = filter === "all"
+        ? projects
+        : projects.filter((p) => p.category === filter);
+
+      grid.innerHTML = filtered
+        .map(
+          (project) => `
+          <article class="project-card w-full max-w-md rounded-3xl overflow-hidden flex flex-col justify-between group">
+            <div>
+              <!-- Image Container -->
+              <div class="relative h-52 sm:h-56 overflow-hidden">
+                <img
+                  src="${project.image}"
+                  alt="${project.title}"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#111426] via-[#111426]/20 to-transparent"></div>
+                
+                <!-- Category Badge -->
+                <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold tracking-wide text-white bg-gradient-to-r ${project.badgeColor} shadow-lg">
+                  ${project.categoryLabel}
+                </span>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-6 pb-4">
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-white mb-2.5 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-fuchsia-300 group-hover:to-cyan-300 transition-all">
+                  ${project.title}
+                </h2>
+                <p class="text-slate-300/90 text-sm leading-relaxed mb-5">
+                  ${project.description}
+                </p>
+
+                <!-- Tech Tags -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                  ${project.tags
+                    .map(
+                      (tag) => `
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white/5 text-slate-300 border border-white/10">
+                      ${tag}
+                    </span>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer / Visit Site Link -->
+            <div class="px-6 pb-6 pt-2">
+              <a
+                href="${project.link}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-fuchsia-600 via-violet-600 to-cyan-500 hover:from-fuchsia-500 hover:via-violet-500 hover:to-cyan-400 shadow-lg shadow-violet-600/25 hover:shadow-cyan-500/30 transition-all duration-300 group/btn"
+              >
+                <span>Visit Site</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      attachCardEffects();
+    }
+
+    // Interactive cursor glow & subtle 3D tilt on each card
+    function attachCardEffects() {
+      const cards = document.querySelectorAll(".project-card");
+      cards.forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          card.style.setProperty("--mouse-x", `${x}px`);
+          card.style.setProperty("--mouse-y", `${y}px`);
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -4;
+          const rotateY = ((x - centerX) / centerX) * 4;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+        });
+      });
+    }
+
+    // Filter button click handling
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove(
+            "active",
+            "bg-gradient-to-r",
+            "from-fuchsia-500",
+            "via-violet-600",
+            "to-cyan-500",
+            "text-white",
+            "shadow-lg",
+            "shadow-violet-500/30"
+          );
+          b.classList.add("bg-white/5", "text-slate-300", "border", "border-white/10");
+        });
+
+        btn.classList.remove("bg-white/5", "text-slate-300", "border", "border-white/10");
+        btn.classList.add(
+          "active",
+          "bg-gradient-to-r",
+          "from-fuchsia-500",
+          "via-violet-600",
+          "to-cyan-500",
+          "text-white",
+          "shadow-lg",
+          "shadow-violet-500/30"
+        );
+
+        renderCards(btn.dataset.filter);
+      });
+    });
+
+    // Initial render
+    renderCards();
+  </script>
+</body>
+</html>
